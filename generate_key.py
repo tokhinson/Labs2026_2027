@@ -21,6 +21,5 @@ def generate_key(decnum = '') -> str:
             key += '-' + ''.join(candidate)
         return key
 
-if __name__ == '__main__':
-    print(generate_key('123'))
+
  

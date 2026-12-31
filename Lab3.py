@@ -6,9 +6,11 @@ def get_key():
     decnum = num_entry.get()
     key = generate_key(decnum)
     if key == '':
+        num_entry.delete(0, 'end')
         messagebox.showinfo('Ошибка', 'Введите корректное 3-значное десятичное число')
     else:
         messagebox.showinfo('Сгенерированный ключ', f'Ваш ключ: {key}')
+
 
 window = tk.Tk()
 window.title('Fallout keygen')
@@ -23,9 +25,9 @@ text_label = tk.Label(window, text='Введите 3-значное десяти
 text_label.grid(row=0, column=0, padx=1, pady=1)
 
 num_entry = tk.Entry(window, width=10, font=('Roboto', 20), bg='#000000', fg='#FFFFFF')
-num_entry.grid(row=0, column=1, padx=1, pady=1)
+num_entry.grid(row=0, column=4, padx=1, pady=1)
 
 button1 = tk.Button(window, text='<', font=('Roboto', 20), command=get_key)
-button1.grid(row=0, column=2, padx=1, pady=1)
+button1.grid(row=0, column=5, padx=1, pady=1)
 
 window.mainloop()

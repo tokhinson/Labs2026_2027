@@ -12,7 +12,7 @@ def print_Benin_Flag(h = 6):
     for line in range(h):
         if line < h // 2:
             print(f'{green}{'  ' * (l // 3)}{yellow}{'  ' * (l * 2 // 3)}{reset}')
-        else: 
+        else:
             print(f'{green}{'  ' * (l // 3)}{red}{'  ' * (l * 2 // 3)}{reset}')
 
 
@@ -26,7 +26,6 @@ def pattern(n = 11, m = 9, steps=7):
         else: countpixels -= 2
         if steps - countpixels // 2 * 2 >= 0:
             print(f'{'  ' * (m // 2 - countpixels // 2)}', f'{color}{'  ' * countpixels}{reset}{'  ' * (steps - countpixels // 2 * 2)}' * n, sep='', end='')
-    
         else:
             print(f'{'  ' * (m // 2 - countpixels // 2)}', f'{color}{'  ' * (countpixels // 2 * 2 + n + steps * (n - 1))}{reset}', sep='', end='')
         print()
@@ -34,7 +33,7 @@ def pattern(n = 11, m = 9, steps=7):
 
 def loop_animated(m = 13, step = 2):
     reset = '\u001b[0m'
-    
+
     for c in range(3):
         color = '\u001b[48;2;0;135;81m'
 
@@ -46,24 +45,24 @@ def loop_animated(m = 13, step = 2):
         sleep(1)
         print(f'\u001b[{0};{0}H')
         system('clear')
-        
+
         color = '\u001b[48;2;252;209;22m'
 
         for i in range(m):
             print(f'{'  ' * step}{color}{'  ' * m}{reset}')
         sleep(1)
         print(f'\u001b[{0};{0}H')
-        system('clear')        
+        system('clear')
 
         color = '\u001b[48;2;232;17;45m'
 
         countpixels = -1
         for i in range(m):
             countpixels += 2
-            print(f'{'  ' * (m // 2 - countpixels // 2 + step)}{color}{'  ' * countpixels}{reset}')    
+            print(f'{'  ' * (m // 2 - countpixels // 2 + step)}{color}{'  ' * countpixels}{reset}')
         sleep(1)
         print(f'\u001b[{0};{0}H')
-        system('clear')    
+        system('clear')
 
 
 def graphics_group_print():
@@ -115,9 +114,8 @@ pattern(7, 13, 9)
 
 sleep(4)
 
-loop_animated(13, 22)
+loop_animated(13, 42)
 
 graphics_group_print()
 
 function_print(10)
-

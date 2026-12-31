@@ -39,5 +39,3 @@ print(e1.articles_per_page())
 
 p1 = Phone_book(500, 6, 50, 250)
 print(p1.phone_numbers_per_page())
-print(e1 > b1)
-

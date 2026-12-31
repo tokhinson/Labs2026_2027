@@ -58,12 +58,14 @@ if __name__ == "__main__":
         Item("i", 1, 5), Item("k", 1, 15), Item("x", 3, 20), Item("t", 1, 25), 
         Item("f", 1, 15), Item("d", 1, 10), Item("s", 2, 20), Item("c", 2, 20)
     ]
-    bag = [items.pop(4)]
-    capacity = 9 - bag[0].weight
+    bag = [item for item in items if item.letter == "i"]
+    items.pop(items.index(bag[0]))
+    
+    capacity = 7 - bag[0].weight
     max_value, best_bag = knapsack(items, capacity, bag)
     real_value = 2 * max_value + 15 + bag[0].value - sum(item.value for item in items)
 
-    if real_value < 0: print('Невозможно собрать неотрицательное кол-во очков')
+    if real_value <= 0: print('Невозможно собрать положительное кол-во очков')
     else:
         best_bag.sort(key=lambda x: x.weight, reverse=True)
         inventory_print(best_bag)

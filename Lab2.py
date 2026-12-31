@@ -75,7 +75,6 @@ class Library:
         return len(self.books)
 
 
-# ---------- Парсер currency.xml ----------
 class CurrencyParser:
     def __init__(self, filename):
         self.filename = filename
